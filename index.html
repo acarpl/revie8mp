@@ -3,216 +3,327 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ujian Bahasa Indonesia SMP</title>
+<title>CBT Bahasa Indonesia SMP</title>
 
 <style>
 body{
     font-family:'Segoe UI',sans-serif;
-    background:linear-gradient(135deg,#74ebd5,#acb6e5);
+    background:linear-gradient(135deg,#667eea,#764ba2);
     margin:0;
-    padding:20px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
 }
-.container{
-    max-width:900px;
-    margin:auto;
+
+.exam-box{
     background:white;
+    width:95%;
+    max-width:700px;
     padding:25px;
     border-radius:15px;
-    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    box-shadow:0 15px 40px rgba(0,0,0,0.3);
+    position:relative;
+    overflow:hidden;
 }
-h1{text-align:center;color:#2c3e50;}
-.timer-box{text-align:center;margin-bottom:15px;}
-.timer{font-size:20px;font-weight:bold;color:#e74c3c;}
+
+.timer{
+    position:absolute;
+    top:15px;
+    right:20px;
+    font-weight:bold;
+    color:#e74c3c;
+}
+
 .progress{
-    width:100%;background:#eee;border-radius:10px;overflow:hidden;margin-top:8px;
+    text-align:center;
+    font-weight:bold;
+    margin-bottom:10px;
 }
-.progress-bar{
-    height:10px;background:#27ae60;width:100%;transition:1s linear;
+
+.question{
+    margin:15px 0;
+    font-weight:600;
 }
-.question-card{
-    background:#f8f9fa;
-    padding:15px;
-    border-radius:12px;
-    margin-bottom:20px;
-    border-left:6px solid #3498db;
-}
+
 .options label{
     display:block;
-    margin:6px 0;
-    padding:8px;
-    border-radius:8px;
-    background:#fff;
-    border:1px solid #ddd;
-    cursor:pointer;
-}
-.options label:hover{background:#e3f2fd;}
-button{
-    width:100%;
-    padding:12px;
-    font-size:16px;
-    background:#3498db;
-    color:white;
-    border:none;
-    border-radius:10px;
-    cursor:pointer;
-}
-button:hover{background:#2980b9;}
-.result{
-    margin-top:20px;
-    padding:15px;
-    background:#ecf0f1;
-    border-radius:10px;
-}
-.correct{color:green;}
-.wrong{color:red;}
-.explanation{
-    background:#ffffff;
+    margin:8px 0;
     padding:10px;
     border-radius:8px;
-    margin-top:5px;
-    font-size:14px;
+    background:#f1f2f6;
+    cursor:pointer;
+    border:1px solid #ddd;
 }
-.score{
-    font-size:22px;
+.options label:hover{
+    background:#dfe4ea;
+}
+
+.buttons{
+    display:flex;
+    justify-content:space-between;
+    margin-top:15px;
+}
+
+button{
+    padding:10px 18px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
     font-weight:bold;
 }
+
+.prev{background:#95a5a6;color:white;}
+.next{background:#3498db;color:white;}
+.submit{background:#2ecc71;color:white;width:100%;margin-top:10px;}
+
+.result{
+    margin-top:20px;
+    background:#f9f9f9;
+    padding:15px;
+    border-radius:10px;
+    max-height:350px;
+    overflow:auto;
+}
+
+.correct{color:green;}
+.wrong{color:red;}
+h3{margin-top:20px;}
 </style>
 </head>
 
 <body>
-<div class="container">
-<h1>📚 Ujian Bahasa Indonesia SMP</h1>
 
-<div class="timer-box">
-⏳ Sisa Waktu: <span class="timer" id="time">10:00</span>
-<div class="progress">
-<div class="progress-bar" id="progressBar"></div>
-</div>
-</div>
+<div class="exam-box">
+<div class="timer">⏳ <span id="time">10:00</span></div>
+<div class="progress">Soal <span id="current">1</span> dari 10</div>
 
-<form id="quizForm">
+<div id="questionContainer"></div>
 
-<div class="question-card">
-<p><b>1. Teks yang berisi penilaian terhadap suatu karya disebut...</b></p>
-<div class="options">
-<label><input type="radio" name="q1" value="a"> Cerpen</label>
-<label><input type="radio" name="q1" value="b"> Teks ulasan</label>
-<label><input type="radio" name="q1" value="c"> Laporan</label>
-<label><input type="radio" name="q1" value="d"> Prosedur</label>
-</div>
+<div class="buttons">
+<button class="prev" onclick="prevQuestion()">← Prev</button>
+<button class="next" onclick="nextQuestion()">Next →</button>
 </div>
 
-<div class="question-card">
-<p><b>2. Struktur awal teks ulasan adalah...</b></p>
-<div class="options">
-<label><input type="radio" name="q2" value="a"> Identitas karya</label>
-<label><input type="radio" name="q2" value="b"> Evaluasi</label>
-<label><input type="radio" name="q2" value="c"> Resolusi</label>
-<label><input type="radio" name="q2" value="d"> Amanat</label>
-</div>
-</div>
-
-<div class="question-card">
-<p><b>3. Citraan pendengaran disebut...</b></p>
-<div class="options">
-<label><input type="radio" name="q3" value="a"> Visual</label>
-<label><input type="radio" name="q3" value="b"> Auditori</label>
-<label><input type="radio" name="q3" value="c"> Taktil</label>
-<label><input type="radio" name="q3" value="d"> Gustatori</label>
-</div>
-</div>
-
-<div class="question-card">
-<p><b>4. Pemilihan kata dalam puisi disebut...</b></p>
-<div class="options">
-<label><input type="radio" name="q4" value="a"> Tema</label>
-<label><input type="radio" name="q4" value="b"> Diksi</label>
-<label><input type="radio" name="q4" value="c"> Rima</label>
-<label><input type="radio" name="q4" value="d"> Amanat</label>
-</div>
-</div>
-
-<div class="question-card">
-<p><b>5. "Mentari tersenyum" termasuk majas...</b></p>
-<div class="options">
-<label><input type="radio" name="q5" value="a"> Metafora</label>
-<label><input type="radio" name="q5" value="b"> Hiperbola</label>
-<label><input type="radio" name="q5" value="c"> Personifikasi</label>
-<label><input type="radio" name="q5" value="d"> Litotes</label>
-</div>
-</div>
-
-<button type="button" onclick="submitQuiz()">Selesai Ujian</button>
-</form>
+<button class="submit" onclick="submitQuiz()">Selesai Ujian</button>
 
 <div id="result" class="result"></div>
 </div>
 
 <script>
-let totalTime=600;
-let timeLeft=totalTime;
-let timerDisplay=document.getElementById("time");
-let progressBar=document.getElementById("progressBar");
+const questions = [
+{
+q:"Teks yang berisi penilaian terhadap suatu karya disebut...",
+options:["Cerpen","Teks ulasan","Laporan","Prosedur"],
+answer:1,
+explanation:"Teks ulasan adalah teks yang berisi penilaian, kritik, dan saran terhadap suatu karya seperti buku, film, atau drama."
+},
+{
+q:"Struktur pertama dalam teks ulasan adalah...",
+options:["Identitas karya","Evaluasi","Rekomendasi","Sinopsis"],
+answer:0,
+explanation:"Struktur pertama adalah identitas karya yang memuat judul, pengarang, penerbit, dll."
+},
+{
+q:"Citraan yang berkaitan dengan pendengaran disebut...",
+options:["Visual","Auditori","Taktil","Olfaktori"],
+answer:1,
+explanation:"Citraan auditori berhubungan dengan suara atau bunyi."
+},
+{
+q:"Pemilihan kata dalam puisi disebut...",
+options:["Tema","Diksi","Rima","Amanat"],
+answer:1,
+explanation:"Diksi adalah pemilihan kata yang tepat untuk menimbulkan efek tertentu."
+},
+{
+q:"'Langit menangis deras' termasuk majas...",
+options:["Metafora","Hiperbola","Personifikasi","Ironi"],
+answer:2,
+explanation:"Personifikasi adalah majas yang memberi sifat manusia pada benda mati."
+},
+{
+q:"Makna tidak sebenarnya disebut...",
+options:["Denotasi","Konotasi","Sinonim","Antonim"],
+answer:1,
+explanation:"Konotasi adalah makna tambahan atau makna kias."
+},
+{
+q:"Ciri utama puisi adalah...",
+options:["Bahasa padat dan indah","Paragraf panjang","Bahasa baku penuh","Tanpa irama"],
+answer:0,
+explanation:"Puisi menggunakan bahasa yang padat, indah, dan penuh makna."
+},
+{
+q:"Unsur batin puisi meliputi...",
+options:["Rima","Tipografi","Tema","Jumlah baris"],
+answer:2,
+explanation:"Tema termasuk unsur batin puisi."
+},
+{
+q:"Kalimat hiperbola adalah...",
+options:["Suaranya menggelegar membelah langit","Ia rajin belajar","Buku itu tebal","Ia duduk diam"],
+answer:0,
+explanation:"Hiperbola adalah majas yang melebih-lebihkan."
+},
+{
+q:"Bagian akhir teks ulasan berisi...",
+options:["Identitas","Sinopsis","Rekomendasi","Konflik"],
+answer:2,
+explanation:"Rekomendasi berisi saran kepada pembaca."
+}
+];
 
-let timer=setInterval(function(){
+let currentQuestion = 0;
+let userAnswers = new Array(questions.length).fill(null);
+
+function loadQuestion(){
+document.getElementById("current").textContent = currentQuestion+1;
+let q = questions[currentQuestion];
+
+let html = `<div class="question">${q.q}</div><div class="options">`;
+
+q.options.forEach((opt,index)=>{
+html += `
+<label>
+<input type="radio" name="option" value="${index}" 
+${userAnswers[currentQuestion]==index?"checked":""}
+onclick="saveAnswer(${index})">
+${opt}
+</label>`;
+});
+
+html += `</div>`;
+document.getElementById("questionContainer").innerHTML = html;
+}
+
+function saveAnswer(index){
+userAnswers[currentQuestion]=index;
+}
+
+function nextQuestion(){
+if(currentQuestion < questions.length-1){
+currentQuestion++;
+loadQuestion();
+}
+}
+
+function prevQuestion(){
+if(currentQuestion > 0){
+currentQuestion--;
+loadQuestion();
+}
+}
+
+function submitQuiz(){
+let score = 0;
+let resultHTML = "<h2>Hasil Ujian</h2>";
+
+questions.forEach((q,index)=>{
+if(userAnswers[index]===q.answer){
+score++;
+resultHTML += `<p class="correct">Soal ${index+1} ✔ Benar</p>`;
+}else{
+resultHTML += `<p class="wrong">Soal ${index+1} ✘ Salah</p>`;
+}
+resultHTML += `<small><b>Pembahasan:</b> ${q.explanation}</small><hr>`;
+});
+
+let nilai = Math.round((score/questions.length)*100);
+resultHTML = `<h2>Nilai Akhir: ${nilai}</h2>` + resultHTML;
+
+/* ===== MATERI LENGKAP ===== */
+resultHTML += `
+<h3>📚 MATERI LENGKAP</h3>
+
+<h3>1️⃣ Teks Ulasan</h3>
+<b>Pengertian:</b><br>
+Teks ulasan adalah teks yang berisi penilaian terhadap suatu karya seperti buku, film, cerpen, atau drama.<br><br>
+
+<b>Tujuan:</b>
+<ul>
+<li>Memberi informasi tentang karya</li>
+<li>Membantu pembaca sebelum memilih karya</li>
+<li>Memberi kritik dan saran</li>
+</ul>
+
+<b>Struktur:</b>
+<ul>
+<li><b>Identitas</b>: Judul, penulis, penerbit</li>
+<li><b>Sinopsis</b>: Ringkasan isi karya</li>
+<li><b>Evaluasi</b>: Kelebihan & kekurangan</li>
+<li><b>Rekomendasi</b>: Layak atau tidak</li>
+</ul>
+
+<b>Ciri-ciri:</b>
+<ul>
+<li>Bersifat objektif</li>
+<li>Menggunakan bahasa baku</li>
+<li>Ada pendapat & fakta</li>
+</ul>
+
+<h3>2️⃣ Puisi</h3>
+<b>Pengertian:</b>
+Puisi adalah karya sastra yang menggunakan bahasa padat, indah, dan penuh makna.<br><br>
+
+<b>Ciri-ciri:</b>
+<ul>
+<li>Bahasa kias</li>
+<li>Berirama</li>
+<li>Baris & bait</li>
+</ul>
+
+<b>Unsur Puisi:</b>
+<ul>
+<li><b>Unsur Batin:</b> Tema, rasa, nada, amanat</li>
+<li><b>Unsur Fisik:</b> Diksi, rima, tipografi, citraan</li>
+</ul>
+
+<b>Citraan:</b>
+<ul>
+<li>Visual (penglihatan)</li>
+<li>Auditori (pendengaran)</li>
+<li>Taktil (perabaan)</li>
+<li>Olfaktori (penciuman)</li>
+<li>Gustatori (perasa)</li>
+</ul>
+
+<b>Diksi:</b>
+Pemilihan kata yang tepat untuk menimbulkan efek estetis.
+
+<h3>3️⃣ Majas</h3>
+<ul>
+<li><b>Metafora</b>: Perbandingan langsung</li>
+<li><b>Personifikasi</b>: Benda mati seolah hidup</li>
+<li><b>Hiperbola</b>: Melebih-lebihkan</li>
+<li><b>Ironi</b>: Sindiran halus</li>
+</ul>
+
+<h3>4️⃣ Makna Konotasi</h3>
+Konotasi adalah makna tambahan/kias.<br>
+Contoh: "Buah tangan" bukan berarti buah asli, tapi oleh-oleh.
+`;
+
+document.getElementById("result").innerHTML = resultHTML;
+}
+
+loadQuestion();
+
+/* TIMER */
+let totalTime = 600;
+let timeLeft = totalTime;
+let timerDisplay = document.getElementById("time");
+
+let timer = setInterval(function(){
 let minutes=Math.floor(timeLeft/60);
 let seconds=timeLeft%60;
 timerDisplay.textContent=(minutes<10?"0":"")+minutes+":"+(seconds<10?"0":"")+seconds;
-progressBar.style.width=(timeLeft/totalTime)*100+"%";
 timeLeft--;
 if(timeLeft<0){
 clearInterval(timer);
 submitQuiz();
 }
 },1000);
-
-function submitQuiz(){
-clearInterval(timer);
-
-let answers={
-q1:{
-correct:"b",
-explanation:"Teks ulasan adalah teks yang berisi penilaian atau review terhadap suatu karya seperti film, buku, atau drama."
-},
-q2:{
-correct:"a",
-explanation:"Struktur awal teks ulasan adalah identitas karya, yang berisi informasi umum tentang karya tersebut."
-},
-q3:{
-correct:"b",
-explanation:"Citraan auditori adalah citraan yang berkaitan dengan pendengaran."
-},
-q4:{
-correct:"b",
-explanation:"Diksi adalah pemilihan kata yang tepat dan indah dalam puisi."
-},
-q5:{
-correct:"c",
-explanation:"Personifikasi adalah majas yang memberi sifat manusia pada benda mati, seperti mentari yang 'tersenyum'."
-}
-};
-
-let score=0;
-let total=Object.keys(answers).length;
-let output="";
-
-for(let key in answers){
-let selected=document.querySelector('input[name="'+key+'"]:checked');
-if(selected && selected.value===answers[key].correct){
-score++;
-output+="<p class='correct'>"+key+" ✔ Benar</p>";
-}else{
-output+="<p class='wrong'>"+key+" ✘ Salah</p>";
-}
-output+="<div class='explanation'><b>Pembahasan:</b> "+answers[key].explanation+"</div>";
-}
-
-let nilai=Math.round((score/total)*100);
-
-output="<div class='score'>Nilai: "+nilai+"</div><hr>"+output;
-
-document.getElementById("result").innerHTML=output;
-}
 </script>
 
 </body>
